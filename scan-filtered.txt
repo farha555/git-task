@@ -1,0 +1,65 @@
+
+Report Summary
+
+┌─────────────────────────────────┬────────┬─────────────────┬─────────┐
+│             Target              │  Type  │ Vulnerabilities │ Secrets │
+├─────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ git-task-web:v1 (alpine 3.24.4) │ alpine │       12        │    -    │
+└─────────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+git-task-web:v1 (alpine 3.24.4)
+===============================
+Total: 12 (HIGH: 12, CRITICAL: 0)
+
+┌────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│  Library   │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                             │
+├────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libcrypto3 │ CVE-2026-124709 │ HIGH     │ fixed  │ 3.5.9-r0          │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│            │                 │          │        │                   │               │ stream handling...                                           │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+├────────────┤                 │          │        │                   │               │                                                              │
+│ libssl3    │                 │          │        │                   │               │                                                              │
+│            │                 │          │        │                   │               │                                                              │
+│            │                 │          │        │                   │               │                                                              │
+├────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libxml2    │ CVE-2026-11979  │          │        │ 2.13.9-r2         │ 2.13.9-r5     │ libxml2: libxml2: Arbitrary code execution in xmlcatalog     │
+│            │                 │          │        │                   │               │ utility via buffer overflow                                  │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-11979                   │
+│            ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86138  │          │        │                   │ 2.13.9-r4     │ libxml2: libxml2: Arbitrary code execution via heap-based    │
+│            │                 │          │        │                   │               │ buffer overflow                                              │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86138                   │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86139  │          │        │                   │               │ libxml2: libxml2: Integer overflow in xmlURIEscapeStr may    │
+│            │                 │          │        │                   │               │ lead to arbitrary code execution...                          │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86139                   │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86140  │          │        │                   │               │ libxml2: libxml2: Arbitrary code execution via stack-based   │
+│            │                 │          │        │                   │               │ buffer overflow in xmlSnprintfElements                       │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86140                   │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86142  │          │        │                   │               │ libxml2: libxml2: Heap-based buffer overflow in xmlXPtrEval  │
+│            │                 │          │        │                   │               │ due to xpointer length saturation...                         │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86142                   │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86143  │          │        │                   │               │ libxml2: libxml2: Data integrity issues due to integer       │
+│            │                 │          │        │                   │               │ overflow in write callbacks...                               │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86143                   │
+│            ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-86144  │          │        │                   │ 2.13.9-r3     │ libxml2: libxml2: Information disclosure, SSRF, or denial of │
+│            │                 │          │        │                   │               │ service due to improper...                                   │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-86144                   │
+├────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libxslt    │ CVE-2026-125350 │          │        │ 1.1.43-r3         │ 1.1.43-r4     │ chromium-browser: Use after free in XML                      │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-125350                  │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-87636  │          │        │                   │               │ chromium-browser: chromium-browser: Type confusion in XML    │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-87636                   │
+│            ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-9947   │          │        │                   │               │ chromium-browser: Use after free in XML                      │
+│            │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-9947                    │
+└────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘
