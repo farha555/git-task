@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: git-task-web
+  namespace: webapp
+  labels:
+    app: git-task-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: git-task-web
+  template:
+    metadata:
+      labels:
+        app: git-task-web
+    spec:
+      containers:
+        - name: web
+          image: farhashibin53/git-task-web:v2
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
