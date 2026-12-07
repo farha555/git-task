@@ -50,7 +50,7 @@ pipeline {
                         kubectl apply -f k8s/namespace.yaml
                         kubectl apply -f k8s/service.yaml
                         sed "s|image: .*|image: $IMAGE:$TAG|" k8s/deployment.yaml | kubectl apply -f -
-                        kubectl rollout status deployment/git-task-web -n webapp --timeout=120s
+                        kubectl rollout status deployment/git-task-web -n webapp --timeout=600s
                     '''
                 }
             }
