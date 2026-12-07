@@ -47,9 +47,9 @@ pipeline {
             steps {
                 withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
                     sh '''
-                        kubectl apply -f k8s/namespace.yaml
-                        kubectl apply -f k8s/service.yaml
-                        sed "s|image: .*|image: $IMAGE:$TAG|" k8s/deployment.yaml | kubectl apply -f -
+                        kubectl --request-timeout=120s apply --validate=false -f k8s/namespace.yaml
+                        kubectl --request-timeout=120s apply --validate=false -f k8s/service.yaml
+                        sed "s|image: .*|image: $IMAGE:$TAG|" k8s/deployment.yaml | kubectl --request-timeout=120s apply --validate=false -f -
                         kubectl rollout status deployment/git-task-web -n webapp --timeout=600s
                     '''
                 }
