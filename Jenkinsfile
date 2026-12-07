@@ -25,7 +25,7 @@ pipeline {
 
         stage('Trivy scan') {
             steps {
-                sh 'trivy image --no-progress --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 $IMAGE:$TAG'
+                sh 'trivy image --timeout 15m --no-progress --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 $IMAGE:$TAG'
             }
         }
 
