@@ -8,6 +8,7 @@ pipeline {
     environment {
         IMAGE = 'farhashibin53/git-task-web'
         TAG   = "${env.BUILD_NUMBER}"
+        TMPDIR = '/var/lib/jenkins/tmp'
     }
 
     stages {
